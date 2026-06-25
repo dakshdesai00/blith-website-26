@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.arcade-screen {
+    width: 300px;
+    height: 186px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    font-family: 'Courier New', 'Courier Prime', monospace;
+    color: #fff01f;
+    background: black;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: none;
+    padding: 0;
+}
+
+.arcade-screen::-webkit-scrollbar {
+    display: none;
+}
+
+/* ---------- INITIAL SCREEN ---------- */
+.initial-screen {
+    min-height: 337px;
+    /* Scaled from 1800px (1800 * 300/1600 = 337.5) */
+    display: flex;
+    flex-direction: column;
+    align-items: top;
+    justify-content: top;
+}
+
+.logo-container {
+    margin-top: 6px;
+    /* Scaled from 30px (30 * 300/1600 = 5.6) */
+    text-align: center;
+    margin-bottom: 11px;
+    /* Scaled from 60px (60 * 300/1600 = 11.25) */
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.logo-container.fade-out {
+    transform: translateY(-15px);
+    /* Scaled from -80px (80 * 300/1600 = 15) */
+    opacity: 0;
+    pointer-events: none;
+}
+
+.logo-line {
+    padding-top: 2px;
+    /* Scaled from 10px (10 * 300/1600 = 1.875) */
+    font-size: 7px;
+    /* Scaled from 40px (40 * 300/1600 = 7.5) */
+    line-height: 1.2;
+    text-shadow: 0 0 0.4px #fff01f;
+    /* Scaled from 2px (2 * 300/1600 = 0.375) */
+    user-select: none;
+    white-space: pre;
+}
+
+.scroll-indicator {
+    text-align: center;
+    margin-top: 6px;
+    /* Scaled from 30px (30 * 300/1600 = 5.6) */
+    animation: pulse 1.5s infinite;
+    user-select: none;
+}
+
+.scroll-text {
+    font-size: 7px;
+    /* Scaled from 38px (38 * 300/1600 = 7.125) */
+    letter-spacing: 0.4px;
+    /* Scaled from 2px (2 * 300/1600 = 0.375) */
+    font-family: "Press Start 2P", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* ---------- BOOT SCREEN ---------- */
+.boot-screen {
+    padding: 11px 7px 11px 22px;
+    /* Scaled from 60px clamp(40px, 6vw, 120px) */
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+@media screen and (max-width: 480px) {
+    .boot-text {
+        font-size: 9px;
+        /* Scaled from 48px (48 * 300/1600 = 9) */
+        line-height: 1.8;
+        white-space: pre-wrap;
+        text-shadow: 0 0 0.2px #fff01f;
+        /* Scaled from 1px (1 * 300/1600 = 0.1875) */
+        font-family: "Press Start 2P", system-ui;
+        font-weight: 400;
+        font-style: normal;
+        text-align: left;
+        width: 100%;
+    }
+}
+
+/* If 481px <= width <= 768px */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    .boot-text {
+        font-size: 7px;
+        /* Scaled from 38px (38 * 300/1600 = 7.125) */
+        line-height: 1.8;
+        white-space: pre-wrap;
+        font-family: "Press Start 2P", system-ui;
+        font-weight: 400;
+        font-style: normal;
+        text-shadow: 0 0 0.2px #fff01f;
+        /* Scaled from 1px (1 * 300/1600 = 0.1875) */
+        text-align: left;
+        width: 100%;
+    }
+}
+
+/* If width > 768px */
+@media screen and (min-width: 769px) {
+    .boot-text {
+        font-size: 5px;
+        /* Scaled from 28px (28 * 300/1600 = 5.25) */
+        line-height: 1.8;
+        white-space: pre-wrap;
+        text-shadow: 0 0 0.2px #fff01f;
+        /* Scaled from 1px (1 * 300/1600 = 0.1875) */
+        text-align: left;
+        font-family: "Press Start 2P", system-ui;
+        font-weight: 400;
+        font-style: normal;
+        width: 100%;
+    }
+}
+
+/* ---------- IMAGE SCREEN ---------- */
+.image-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.placeholder-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-1.5px);
+        /* Scaled from -8px (8 * 300/1600 = 1.5) */
+    }
+
+    60% {
+        transform: translateY(-0.75px);
+        /* Scaled from -4px (4 * 300/1600 = 0.75) */
+    }
+}
+
+.x-button {
+    position: absolute;
+    top: 4px;
+    /* Scaled from 20px (20 * 300/1600 = 3.75) */
+    right: 4px;
+    /* Scaled from 20px (20 * 300/1600 = 3.75) */
+    width: 19px;
+    /* Scaled from 100px (100 * 300/1600 = 18.75) */
+    height: 19px;
+    /* Scaled from 100px (100 * 300/1600 = 18.75) */
+    cursor: pointer;
+    z-index: 10;
+}

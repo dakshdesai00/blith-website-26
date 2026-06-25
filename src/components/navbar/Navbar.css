@@ -1,0 +1,613 @@
+@font-face {
+    font-family: "Minecraft";
+    src: url("/public/assets/navbar/Minecraft Font.ttf") format("truetype");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    max-width: 100vw;
+    padding: 4px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1001;
+    pointer-events: none;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.blith-logo-container,
+.right-side-container {
+    pointer-events: auto;
+    flex-shrink: 0;
+}
+
+.blith-logo-image {
+    width: 7rem;
+    height: 7rem;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    max-width: 100%;
+}
+
+.blith-logo-image.hidden {
+    display: none;
+}
+
+.right-side-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.side-image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.side-image {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+}
+
+.navbar-explore-button-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.navbar-explore-button {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    transition: all 0.3s ease;
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.navbar-explore-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-explore-icon {
+    font-size: 24px;
+    color: #fff;
+    display: block;
+    line-height: 1;
+}
+
+.navbar-explore-text {
+    display: none;
+}
+
+.hamburger-container {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.hamburger-button {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.hamburger-button-retro {
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    outline: none;
+    box-sizing: border-box;
+    background-color: transparent;
+    border: none;
+}
+
+.hamburger-button:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.hamburger-icon {
+    font-size: 24px;
+    display: block;
+}
+
+.simple-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    z-index: 1100;
+}
+
+.simple-retro-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 30%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 1101;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.simple-header {
+    padding: 25px 20px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    min-height: 70px;
+}
+
+.simple-title {
+    flex: 1;
+    margin-right: 15px;
+    overflow: hidden;
+}
+
+.simple-title .retro-text {
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.5),
+        2px 2px 4px rgba(0, 0, 0, 0.8);
+    line-height: 1.2;
+    word-break: break-word;
+    hyphens: auto;
+    text-transform: uppercase;
+}
+
+.simple-close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    color: #fff;
+    font-family: "Space Mono", monospace;
+    font-size: 16px;
+    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    backdrop-filter: blur(10px);
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.simple-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.simple-nav {
+    flex: 1;
+    padding: 30px 0;
+}
+
+.simple-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.simple-menu-item {
+    position: relative;
+    margin: 0 20px;
+}
+
+.simple-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.simple-menu-item.selected .simple-link,
+.simple-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    transform: translateX(-5px);
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.8),
+        0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.menu-arrow {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.simple-menu-item.selected .menu-arrow,
+.simple-link:hover .menu-arrow {
+    opacity: 1;
+    color: #fff;
+}
+
+.simple-menu-text {
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #fff;
+    text-rendering: optimizeSpeed;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.simple-menu-text.small {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.simple-footer {
+    padding: 18px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.simple-controls {
+    text-align: center;
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 400;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+}
+
+/* Prevent body scroll when menu is open */
+body.sidebar-open {
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 4px 15px;
+    }
+
+    .blith-logo-image {
+        width: 6rem;
+        height: 6rem;
+    }
+
+    .right-side-container {
+        gap: 0.75rem;
+    }
+
+    .side-image {
+        width: 40px;
+        height: 40px;
+    }
+
+    .navbar-explore-button {
+        padding: 10px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .navbar-explore-icon {
+        font-size: 20px;
+    }
+
+    .hamburger-button {
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+    }
+
+    .hamburger-icon {
+        font-size: 20px;
+    }
+
+    .simple-retro-menu {
+        width: 100%;
+    }
+
+    .simple-header {
+        padding: 20px 15px 15px;
+        min-height: 60px;
+    }
+
+    .simple-title .simple-menu-text {
+        font-size: clamp(14px, 5vw, 18px);
+        letter-spacing: 1px;
+    }
+
+    .simple-link {
+        font-size: 14px;
+        padding: 14px 16px;
+    }
+
+    .simple-menu-item {
+        margin: 0 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 3px 10px;
+    }
+
+    .blith-logo-image {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .right-side-container {
+        gap: 0.5rem;
+    }
+
+    .side-image {
+        width: 36px;
+        height: 36px;
+    }
+
+    .navbar-explore-button {
+        padding: 8px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .navbar-explore-icon {
+        font-size: 18px;
+    }
+
+    .hamburger-button {
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+    }
+
+    .hamburger-icon {
+        font-size: 18px;
+    }
+
+    .simple-header {
+        padding: 18px 12px 12px;
+        min-height: 55px;
+    }
+
+    .simple-title .simple-menu-text {
+        font-size: clamp(12px, 6vw, 16px);
+        letter-spacing: 0.5px;
+    }
+
+    .simple-link {
+        font-size: 13px;
+        padding: 12px 14px;
+    }
+
+    .simple-nav {
+        padding: 25px 0;
+    }
+
+    .simple-menu-item {
+        margin: 0 12px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .navbar {
+        padding: 6px 30px;
+    }
+
+    .blith-logo-image {
+        width: 10rem;
+        height: 10rem;
+    }
+
+    .right-side-container {
+        gap: 1.25rem;
+    }
+
+    .side-image {
+        width: 52px;
+        height: 52px;
+    }
+
+    .navbar-explore-button {
+        padding: 14px;
+        width: 52px;
+        height: 52px;
+    }
+
+    .navbar-explore-icon {
+        font-size: 28px;
+    }
+
+    .hamburger-button {
+        width: 52px;
+        height: 52px;
+        padding: 14px;
+    }
+
+    .hamburger-icon {
+        font-size: 28px;
+    }
+
+    .simple-title .simple-menu-text {
+        font-size: clamp(20px, 2.5vw, 24px);
+        letter-spacing: 3px;
+    }
+
+    .simple-link {
+        font-size: 16px;
+        padding: 18px 20px;
+    }
+}
+
+.mc-backdrop {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1100 !important;
+}
+
+.mc-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 100%;
+    max-width: 400px;
+    background: #111;
+    z-index: 1101 !important;
+    display: flex;
+    flex-direction: column;
+
+    color: white;
+    box-shadow: -4px 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.mc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    border-bottom: 1px solid #333;
+}
+
+.mc-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    font-family: "Minecraft", sans-serif;
+}
+
+.mc-close {
+    background: none;
+    color: white;
+    font-size: 1.5rem;
+    border: none;
+    cursor: pointer;
+    font-family: "Minecraft", sans-serif;
+}
+
+.mc-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.mc-menu-item {
+    border-bottom: 1px solid #222;
+}
+
+.mc-link {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    font-size: 1rem;
+    font-family: "Minecraft", sans-serif;
+    transition: background 0.3s;
+}
+
+.mc-link:hover {
+    background-color: #1e1e1e;
+}
+
+@media (max-width: 768px) {
+    .mc-menu {
+        width: 100%;
+        max-width: 100%;
+    }
+}

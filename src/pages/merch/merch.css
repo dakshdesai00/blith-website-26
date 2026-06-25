@@ -1,0 +1,765 @@
+@font-face {
+    font-family: "minecraftFont";
+    src: url("/public/assets/merchPage/Minecraft\ Font.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+.merchPage {
+    width: 100vw;
+    height: 100svh;
+    position: relative;
+}
+
+.floor {
+    width: 100vw;
+    height: 20.5svh;
+    background-image: url("/public/assets/merchPage/floor.png");
+    background-size: auto;
+    background-repeat: repeat;
+    position: fixed;
+    bottom: 0;
+}
+
+.footer {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+.social-icons-nl {
+    display: flex;
+    gap: 1.75rem;
+    font-size: 2rem;
+}
+
+.social-icons-nl a img {
+    color: #ffffff;
+    width: 2.75rem;
+    height: 2.75rem;
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.social-icons-nl a:hover {
+    transform: scale(1.15);
+    opacity: 0.9;
+}
+
+.boardImage {
+    display: none;
+}
+
+.mascotImage {
+    max-width: 100%;
+    height: 90%;
+    z-index: 99;
+    height: 100%;
+}
+
+.content {
+    position: absolute;
+    top: 20svh;
+    bottom: 20svh;
+    width: 90vw;
+    height: 60svh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.desktopCarouselContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 60%;
+}
+
+.boardImageDesktop {
+    width: 85%;
+    cursor: pointer;
+    z-index: 99;
+}
+
+.carouselArrow {
+    position: absolute;
+    width: 5vw;
+    height: 5vw;
+    cursor: pointer;
+    z-index: 101;
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+    opacity: 0.7;
+    user-select: none;
+}
+
+.carouselArrow:hover {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+.mobileCarouselContainer {
+    display: none;
+}
+
+.boardImageMobile {
+    display: none;
+    position: relative;
+    z-index: 100;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    margin-bottom: 10%;
+}
+
+@media (max-width: 1099px) {
+    .mascotImage {
+        display: none;
+        visibility: hidden;
+    }
+
+    .content {
+        width: 100vw;
+
+        top: 15svh;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .desktopCarouselContainer {
+        display: none;
+    }
+
+    .mobileCarouselContainer {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .boardImageMobile {
+        display: block;
+        width: 80%;
+    }
+
+    .carouselArrow {
+        display: block;
+        width: 7.5%;
+        height: auto;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .boardImage {
+        display: none;
+    }
+}
+
+@media (min-width: 1100px) {
+    .mobileCarouselContainer {
+        display: none;
+    }
+    .boardImage {
+        display: none;
+    }
+}
+
+.buyNowButton {
+    visibility: hidden;
+}
+
+.popup {
+    width: 90vw;
+    height: 90svh;
+    background-image: url("/public/assets/merchPage/popupBackground.png");
+    background-size: cover;
+    position: fixed;
+    top: 5svh;
+    left: 5vw;
+    right: 5vw;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.merchPageInnerContainer {
+    background-image: url("/public/assets/merchPage/bricks.png");
+    background-size: 106px 86px;
+    background-repeat: repeat;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    image-rendering: pixelated;
+}
+
+.popupInnerContainer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.popupHeader {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 10% 80% 5% 5%;
+    align-items: center;
+    height: 5rem;
+    margin-top: 1rem;
+    font-size: 2rem;
+}
+
+.popupTitle {
+    grid-column: 2;
+    text-align: center;
+    font-family: "Minecraft";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.popupCloseButton {
+    grid-column: 3;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.popupContent {
+    width: 90%;
+    max-height: 87%;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-image: url("/public/assets/merchPage/popupContentBackground.png");
+    background-size: cover;
+    text-align: center;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.canvasContainer {
+    margin-top: 20px;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-right: 1rem;
+}
+
+.formContainer {
+    width: 50%;
+    height: 100%;
+    overflow-y: auto;
+    padding-left: 1rem;
+}
+
+.merchForm {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    margin: auto;
+}
+
+.upi-link {
+    text-decoration: underline;
+    color: black;
+}
+
+input,
+select,
+.quantityInput {
+    background-color: #6e6e6e;
+    border: none;
+    height: 4rem;
+    margin-top: 2rem;
+    border-radius: 8px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    padding-left: 1rem;
+    font-size: 1.5rem;
+    font-family: "Minecraft";
+}
+
+.selects {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.toast-container {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    z-index: 10000;
+    cursor: pointer;
+    max-width: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.toast-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+select,
+.quantityInput {
+    font-size: 1.5rem;
+    appearance: none;
+}
+
+select {
+    width: 30%;
+}
+
+input::placeholder {
+    font-size: 1.5rem;
+    color: #272727;
+}
+
+.merchPageTinted {
+    filter: brightness(30%);
+}
+
+.paymentStuff {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.qrDiv,
+.screenshotDiv {
+    width: 45%;
+    background: #6e6e6e;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-family: "Minecraft";
+    overflow: hidden;
+    box-sizing: border-box;
+    min-height: 200px;
+    justify-content: space-between;
+}
+
+.qrDiv p,
+.screenshotDiv p {
+    margin: 0 0 1rem 0;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.qrImage {
+    background-color: white;
+    max-width: 80%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.uploadImage {
+    max-width: 80%;
+}
+
+input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background-color: #6e6e6e;
+    border: none;
+    height: 3rem;
+    border-radius: 4px;
+    padding: 0.5rem;
+    font-family: "Minecraft";
+    font-size: 1.2rem;
+    color: #272727;
+    word-wrap: break-word;
+    overflow: hidden;
+    margin-top: 0;
+}
+
+.submitButton {
+    background-color: transparent;
+    width: fit-content;
+    border: none;
+    box-shadow: none;
+    margin: 4rem auto;
+    max-width: 400px;
+}
+
+.submitImage {
+    width: 100%;
+}
+
+@media (max-width: 898px) {
+    .popup {
+        width: 100vw !important;
+        height: 100svh !important;
+        background-image: url("/public/assets/merchPage/popupBackground.png");
+        background-size: cover;
+        position: fixed;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        z-index: 9999;
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column !important;
+    }
+
+    .popupInnerContainer {
+        width: 100% !important;
+        height: 100% !important;
+        position: relative;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        overflow: hidden !important;
+    }
+
+    .popupHeader {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 5% 85% 5% 5%;
+        align-items: center;
+        height: 4rem;
+        margin-top: 0.5rem;
+        font-size: 1.8rem;
+        flex-shrink: 0;
+    }
+
+    .popupTitle {
+        grid-column: 2;
+        text-align: center;
+        font-family: "Minecraft";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+
+    .popupCloseButton {
+        grid-column: 3;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .popupContent {
+        width: 95% !important;
+        max-height: none !important;
+        height: calc(100% - 5rem) !important;
+        background: #8c8c8c !important;
+        border-color: #222222 !important;
+        border-style: solid !important;
+        border-width: 5px !important;
+        border-radius: 5px !important;
+        text-align: center;
+        overflow: visible !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 20px;
+        box-sizing: border-box;
+        margin: 0 auto;
+    }
+
+    .canvasContainer {
+        width: 100% !important;
+        height: 300px !important;
+        min-height: 300px !important;
+        flex-shrink: 0 !important;
+        margin: 0 0 1rem 0 !important;
+        background-color: rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .formContainer {
+        width: 100% !important;
+        height: auto !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        overflow-y: auto !important;
+    }
+
+    .merchForm {
+        width: 100% !important;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .quantityInput {
+        width: 100% !important;
+    }
+
+    input,
+    select,
+    .quantityInput {
+        margin-top: 1rem;
+    }
+
+    .paymentStuff {
+        margin-top: 1rem;
+    }
+
+    .submitButton {
+        margin: 2rem auto;
+    }
+}
+
+.selects {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+@media (max-width: 898px) {
+    .selects {
+        flex-direction: column;
+        margin: 0;
+        padding: 0 0 0 0;
+    }
+    .selects select {
+        width: 100%;
+    }
+}
+
+@media (min-width: 899px) {
+    .selects {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .selects select,
+    .selects .sizeInput,
+    .selects .quantityInput {
+        width: 100%;
+        flex: 1 1 0;
+    }
+
+    .selects.two-fields select,
+    .selects.two-fields .quantityInput {
+        width: 100%;
+        flex: 1 1 0;
+    }
+
+    .selects.two-fields {
+        gap: 2rem;
+    }
+
+    .selects.two-fields .sizeInput {
+        display: none;
+    }
+}
+
+@media (max-width: 898px) {
+    input,
+    select,
+    .quantityInput,
+    input::placeholder {
+        font-size: 1.1rem;
+    }
+
+    .qrDiv,
+    .screenshotDiv {
+        font-size: 1.1rem;
+    }
+
+    .qrDiv p,
+    .screenshotDiv p {
+        font-size: 1rem;
+    }
+
+    input[type="file"] {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 898px) {
+    .popup {
+        overflow-y: auto !important;
+    }
+    .popupInnerContainer {
+        height: 100% !important;
+        overflow-y: auto !important;
+    }
+    .popupContent {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding-bottom: 2rem;
+    }
+    .canvasContainer {
+        width: 100% !important;
+        min-height: 200px;
+        height: auto !important;
+        margin: 1rem 0 !important;
+    }
+    .formContainer {
+        width: 100% !important;
+        height: auto !important;
+        flex: unset !important;
+        min-height: unset !important;
+        overflow-y: unset !important;
+        padding: 0 !important;
+    }
+    .paymentStuff {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+    .qrDiv,
+    .screenshotDiv {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+}
+
+table {
+    width: 100%;
+}
+
+th,
+td {
+    border: 2px solid #272727;
+    padding: 8px;
+    text-align: center;
+    font-family: "Minecraft";
+}
+
+/* ===== SOLD OUT POPUP ===== */
+.popupSoldout {
+    width: 90vw;
+    height: 90svh;
+    background-image: url("/public/assets/merchPage/popupBackground.png");
+    background-size: cover;
+    position: fixed;
+    top: 5svh;
+    left: 5vw;
+    right: 5vw;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.popupSoldoutInner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.popupSoldoutHeader {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 10% 80% 5% 5%;
+    align-items: center;
+    height: 5rem;
+    margin-top: 1rem;
+    font-size: 2rem;
+}
+
+.popupSoldoutTitle {
+    grid-column: 2;
+    text-align: center;
+    font-family: "minecraftFont";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.popupSoldoutClose {
+    grid-column: 3;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.popupSoldoutContent {
+    width: 90%;
+    height: 80%;
+    margin-top: 1rem;
+    padding: 20px;
+    background-image: url("/public/assets/merchPage/popupContentBackground.png");
+    background-size: cover;
+    text-align: center;
+    font-size: 2rem;
+    font-family: "minecraftFont";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Mobile view */
+@media (max-width: 898px) {
+    .popupSoldout {
+        width: 100vw !important;
+        height: 100svh !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+    }
+
+    .popupSoldoutHeader {
+        grid-template-columns: 5% 85% 5% 5%;
+        height: 4rem;
+        font-size: 1.8rem;
+    }
+
+    .popupSoldoutContent {
+        width: 95% !important;
+        height: 80% !important;
+        background: #8c8c8c !important;
+        border: 5px solid #222222 !important;
+        border-radius: 5px !important;
+        font-size: 1.4rem;
+        padding: 1.5rem;
+    }
+}

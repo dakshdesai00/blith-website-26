@@ -1,0 +1,155 @@
+.sprite-character {
+    position: fixed;
+    bottom: 120px;
+    left: 2vw;
+    width: 128px;
+    height: auto;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.sprite-character img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.horizontal-gallery {
+    position: relative;
+    width: 100vw;
+    height: 100svh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+    background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+}
+
+.background-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(13 * 20vw + 14 * 150px);
+    height: 100svh;
+    background-repeat: repeat;
+    background-size: 200px auto;
+    image-rendering: pixelated;
+    z-index: 1;
+}
+
+.floor-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc(13 * 20vw + 14 * 150px);
+    height: 120px;
+    background-repeat: repeat-x;
+    image-rendering: pixelated;
+    z-index: 2;
+}
+
+.gallery-content {
+    position: relative;
+    display: flex;
+    height: 100svh;
+    z-index: 3;
+    padding: 0;
+    margin: 0;
+    width: calc(13 * 20vw + 14 * 150px);
+}
+
+.pillar {
+    position: relative;
+    width: 150px;
+    height: calc(85svh - 120px);
+    top: 15svh;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: contain;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.frame-slot {
+    width: 20vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.frame-content {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.frame-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.footer {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+.social-icons-nl {
+    display: flex;
+    gap: 1.75rem;
+    font-size: 2rem;
+}
+
+.social-icons-nl a img {
+    color: #ffffff;
+    width: 2.75rem;
+    height: 2.75rem;
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.social-icons-nl a:hover {
+    transform: scale(1.15);
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .frame-slot {
+        width: 60vw;
+    }
+
+    .gallery-content,
+    .background-layer,
+    .floor-layer {
+        width: calc(13 * 60vw + 14 * 150px);
+    }
+}
+
+@media (min-width: 1101px) {
+    .footer {
+        bottom: 1.5rem;
+        right: 1.5rem;
+    }
+}
+
+@media (max-width: 1100px) {
+    .social-icons-nl a img {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .social-icons-nl {
+        width: 14rem;
+        height: 2rem;
+    }
+}

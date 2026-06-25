@@ -1,0 +1,172 @@
+@import url("https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap");
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100svh;
+    overflow: auto;
+    font-family: "Rajdhani", sans-serif;
+    background: #000;
+}
+
+.loading-screen {
+    background: #000;
+    color: white;
+    height: 100svh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5vw;
+    box-sizing: border-box;
+    opacity: 1;
+    transition: opacity 0.8s ease-out;
+}
+
+.loading-screen.fade-out {
+    opacity: 0;
+}
+
+.loading-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    text-align: center;
+}
+
+.iitgn-logo-centered {
+    height: clamp(8rem, 20vw, 12rem);
+    width: auto;
+    max-width: 90vw;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: smooth;
+    object-fit: contain;
+    filter: contrast(1.1) brightness(1.05);
+}
+
+.presents-text {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: #ccc;
+    letter-spacing: 0.1em;
+}
+
+.blithchron-text-wrapper {
+    min-height: clamp(3rem, 8vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.blithchron-text {
+    font-family: "Exo", sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 1rem rgba(255, 255, 255, 0.3);
+    margin: 0;
+    line-height: 1.1;
+    transition: all 0.1s ease-in-out;
+    white-space: nowrap;
+    text-align: center;
+    max-width: 95vw;
+    width: fit-content;
+}
+
+.loading-bar-wrapper {
+    width: clamp(60%, 80vw, 70%);
+    height: clamp(0.5rem, 2vw, 0.75rem);
+    background: #222;
+    border-radius: 2rem;
+    overflow: hidden;
+    margin-bottom: clamp(2rem, 5vh, 3rem);
+}
+
+.loading-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ffffff, #f0f0f0);
+    transition: width 0.3s ease;
+    border-radius: 2rem;
+}
+
+@media (max-width: 768px) {
+    .loading-screen {
+        padding: 0 4vw;
+    }
+
+    .loading-content {
+        gap: clamp(1rem, 3vw, 1.5rem);
+    }
+
+    .iitgn-logo-centered {
+        height: clamp(6rem, 15vw, 8rem);
+    }
+
+    .blithchron-text {
+        font-size: clamp(1.2rem, 4.5vw, 2rem);
+    }
+
+    .loading-bar-wrapper {
+        width: 85%;
+        height: clamp(0.4rem, 1.5vw, 0.6rem);
+        margin-bottom: clamp(1.5rem, 4vh, 2rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .loading-screen {
+        padding: 0 3vw;
+    }
+
+    .loading-content {
+        gap: 1rem;
+    }
+
+    .iitgn-logo-centered {
+        height: clamp(5rem, 12vw, 7rem);
+    }
+
+    .presents-text {
+        font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .blithchron-text-wrapper {
+        min-height: clamp(2.5rem, 6vw, 3rem);
+    }
+
+    .blithchron-text {
+        font-size: clamp(1rem, 4vw, 1.5rem);
+    }
+
+    .loading-bar-wrapper {
+        width: 90%;
+        height: 0.4rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .loading-content {
+        gap: 1rem;
+    }
+
+    .iitgn-logo-centered {
+        height: clamp(4rem, 10vh, 6rem);
+    }
+
+    .blithchron-text {
+        font-size: clamp(1rem, 3vh, 1.8rem);
+    }
+
+    .loading-bar-wrapper {
+        margin-bottom: 1rem;
+    }
+}

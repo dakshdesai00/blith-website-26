@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+    height: 100%;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
+
+.scroll-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: auto;
+    touch-action: pan-y;
+}
+
+.scroll-content {
+    width: 100%;
+    height: 300vh;
+}
+
+.rive-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 1;
+    pointer-events: auto;
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+.rive-component {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.rive-component canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    object-fit: cover;
+    touch-action: manipulation;
+    background-color: transparent;
+}
+
+.content-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.content-overlay .footer {
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.footer {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    margin-top: auto;
+}
+
+.social-icons-nl {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-icons-nl a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    text-decoration: none;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.social-icons-nl a:hover {
+    transform: scale(1.1);
+}
+
+.social-icons-nl img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    html,
+    body {
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        overscroll-behavior: contain;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    .rive-container {
+        height: 100vh !important;
+        height: 100svh !important;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .content-overlay {
+        height: 100vh !important;
+        height: 100svh !important;
+    }
+
+    .social-icons-nl {
+        gap: 15px;
+    }
+
+    .social-icons-nl img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .footer {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .social-icons-nl {
+        gap: 12px;
+    }
+
+    .social-icons-nl img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .footer {
+        padding: 10px;
+    }
+}
+
+.rive-container,
+.rive-component,
+.rive-component canvas {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+    contain: layout style paint;
+}
+
+.scroll-container {
+    transform: translateZ(0);
+}
+
+body.sidebar-open {
+    overflow: hidden;
+    touch-action: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+    .rive-container {
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .rive-container,
+    .content-overlay {
+        height: 100vh !important;
+        height: calc(
+            100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+        ) !important;
+    }
+}
+
+@supports not (height: 100dvh) {
+    .rive-container,
+    .content-overlay {
+        height: 100vh !important;
+    }
+}
+
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .footer {
+        padding: 8px;
+    }
+
+    .social-icons-nl img {
+        width: 20px;
+        height: 20px;
+    }
+}

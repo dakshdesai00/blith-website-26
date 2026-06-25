@@ -1,0 +1,330 @@
+@font-face {
+  font-family: "minecraftFont";
+  src: url("/public/assets/merchPage/Minecraft\ Font.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.register-page {
+  background: linear-gradient(180deg, #6ec9ff 0%, #3aa4e8 100%);
+  min-height: 100vh;
+  color: #fff;
+  font-family: "minecraftFont", sans-serif;
+  overflow-x: hidden;
+}
+
+.register-hero {
+  position: relative;
+  padding: 120px 32px 80px;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.register-hero__copy {
+  max-width: 680px;
+  position: relative;
+  z-index: 1;
+}
+
+.register-hero h1 {
+  font-size: 48px;
+  margin: 8px 0 12px;
+  color: #f4c240;
+  text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #000;
+  display: inline-block;
+  padding: 6px 10px;
+  background: #f4c240;
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.lede {
+  margin: 0;
+  max-width: 620px;
+  color: #f8fbff;
+  font-size: 18px;
+  line-height: 1.4;
+  font-family: "minecraftFont", sans-serif;
+}
+
+.lede-black {
+  margin: 0;
+  max-width: 620px;
+  color: #000;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  font-family: "minecraftFont", sans-serif;
+}
+
+.cta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.signed-in-hint {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #082135;
+  font-family: "minecraftFont", sans-serif;
+}
+
+.clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  opacity: 0.4;
+}
+
+.cloud-1 {
+  width: 320px;
+  top: 15%;
+  right: 5%;
+}
+
+.cloud-2 {
+  width: 380px;
+  top: 55%;
+  left: 65%;
+}
+
+.cloud-3 {
+  width: 340px;
+  top: 8%;
+  left: 3%;
+}
+
+.cloud-4 {
+  width: 260px;
+  bottom: 15%;
+  right: 30%;
+}
+
+.register-form-section {
+  margin-top: 0;
+  padding: 20px 24px 60px;
+}
+
+.form-card {
+  background: #f4c240;
+  border: 4px solid #000;
+  box-shadow: 0 0 0 3px #000 inset, 8px 8px 0 #000;
+  border-radius: 24px;
+  padding: 28px;
+  max-width: 980px;
+  margin: 0 auto;
+  color: #000;
+  font-family: "minecraftFont", sans-serif;
+}
+
+.form-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.form-card__header h2 {
+  margin: 8px 0;
+  font-size: 32px;
+  color: #0b2233;
+  font-family: "minecraftFont", sans-serif;
+}
+
+.register-form {
+  margin-top: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: "minecraftFont", sans-serif;
+}
+
+.form-field--wide {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-weight: 700;
+  color: #0b2233;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "minecraftFont", sans-serif;
+}
+
+.form-label.required::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #f08c00;
+  border: 2px solid #000;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+input,
+textarea {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #000;
+  font-family: "minecraftFont", sans-serif;
+  background: #fffbe6;
+  color: #0b2233;
+  box-shadow: 3px 3px 0 #000;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #5c6f7a;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.ghost-btn {
+  border: 3px solid #000;
+  font-weight: 700;
+  font-family: "minecraftFont", sans-serif;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.primary-btn {
+  background: #f04c39;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 14px;
+}
+
+.primary-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.ghost-btn {
+  background: #fff;
+  color: #0b2233;
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+
+.primary-btn:hover:not(:disabled),
+.ghost-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #000;
+}
+
+.status-text {
+  margin-top: 10px;
+  color: #0b2233;
+  font-weight: 700;
+}
+
+.step-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 0 auto 16px;
+  max-width: 980px;
+  padding: 0 8px;
+}
+
+.step-tab {
+  flex: 1;
+  background: #fff;
+  color: #0b2233;
+  border: 3px solid #000;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-family: "minecraftFont", sans-serif;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.step-tab.active {
+  background: #f4c240;
+  box-shadow: 5px 5px 0 #000;
+}
+
+.step-tab:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #000;
+}
+
+@media (max-width: 768px) {
+  .register-hero {
+    padding: 110px 18px 160px;
+  }
+
+  .register-hero h1 {
+    font-size: 36px;
+  }
+
+  .cloud-1 {
+    width: 240px;
+    top: 24px;
+  }
+
+  .cloud-2 {
+    width: 260px;
+    left: 40%;
+  }
+
+  .cloud-3 {
+    width: 230px;
+  }
+
+  .cloud-4 {
+    width: 200px;
+    right: 8%;
+  }
+
+  .register-form-section {
+    margin-top: 0;
+    padding: 24px 12px 60px;
+  }
+
+  .form-card {
+    padding: 22px;
+  }
+}

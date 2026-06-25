@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /merchPayments/{fileName} {
+      allow create: if request.resource.size < 2 * 1024 * 1024  // 2MB limit
+                    && request.resource.contentType.matches('image/.*');
+      allow read: if resource.contentType.matches('image/.*');
+    }
+  }
+}
